@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063b84">
+  <title>Trivasa | Catálogo y logística</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #073b82;
+      --blue-deep: #062b60;
+      --blue-soft: #eef4fb;
+      --orange: #f27b00;
+      --red: #d72e36;
+      --ink: #24354b;
+      --muted: #64748b;
+      --line: #d8e0e9;
+      --paper: #fff;
+      --page: #f4f6f8;
+      --green: #23734b;
+      font-family: Arial, Helvetica, sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--page); }
+    button, input, select { font: inherit; }
+    button, select { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .container { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+
+    .site-header { color: #fff; background: var(--blue); }
+    .header-main { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 15px; color: inherit; text-decoration: none; }
+    .brand img { display: block; width: 126px; height: auto; border-radius: 2px; background: #fff; }
+    .brand-copy { display: grid; gap: 4px; }
+    .brand-copy strong { font-size: 15px; font-weight: 700; }
+    .brand-copy span { color: #dbe7f6; font-size: 12px; }
+    .header-contact { display: flex; align-items: center; gap: 9px; color: #e2ebf6; font-size: 12px; }
+    .header-contact::before { width: 7px; height: 7px; border-radius: 50%; background: #7bc18c; content: ""; }
+    .navigation { display: flex; gap: 0; overflow-x: auto; border-top: 1px solid rgba(255,255,255,.14); scrollbar-width: thin; }
+    .nav-tab { position: relative; flex: 0 0 auto; min-height: 47px; padding: 0 17px; border: 0; color: #e3ebf5; background: transparent; font-size: 13px; font-weight: 600; }
+    .nav-tab:hover, .nav-tab[aria-selected="true"] { color: #fff; background: rgba(255,255,255,.08); }
+    .nav-tab[aria-selected="true"]::after { position: absolute; right: 12px; bottom: 0; left: 12px; height: 3px; background: var(--orange); content: ""; }
+    .nav-tab.internal-tab { margin-left: auto; }
+
+    main { min-height: calc(100vh - 174px); padding: 28px 0 54px; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .page-heading h1, .page-heading h2 { margin: 0; color: var(--blue-deep); font-size: clamp(24px, 3vw, 32px); letter-spacing: -.025em; }
+    .page-heading p { max-width: 720px; margin: 7px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .eyebrow { margin: 0 0 7px; color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .source-tag { display: inline-flex; align-items: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; color: #506078; background: var(--paper); font-size: 11px; white-space: nowrap; }
+
+    .welcome { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .7fr); min-height: 220px; overflow: hidden; border-radius: 4px; color: #fff; background: var(--blue); }
+    .welcome-copy { align-self: center; padding: 32px 38px; }
+    .welcome-copy .eyebrow { color: #ffb04e; }
+    .welcome-copy h1 { max-width: 650px; margin: 0; font-size: clamp(30px, 4vw, 43px); font-weight: 700; letter-spacing: -.04em; line-height: 1.08; }
+    .welcome-copy p:last-child { max-width: 620px; margin: 12px 0 0; color: #d5e1ef; font-size: 14px; line-height: 1.6; }
+    .welcome-art { position: relative; display: grid; min-height: 220px; overflow: hidden; place-items: center; background: var(--blue-deep); }
+    .welcome-art::before, .welcome-art::after { position: absolute; width: 290px; height: 90px; border: 1px solid rgba(255,255,255,.12); transform: rotate(-24deg); content: ""; }
+    .welcome-art::before { top: 17px; right: -56px; }
+    .welcome-art::after { bottom: 9px; left: -60px; border-color: rgba(242,123,0,.7); }
+    .welcome-art img { position: relative; z-index: 1; width: 152px; border: 7px solid #fff; border-radius: 2px; background: #fff; }
+    .welcome-art span { position: absolute; right: 20px; bottom: 17px; z-index: 2; color: #d6e1ef; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 26px; }
+    .summary-card, .panel, .stat-card { border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+    .summary-card { min-height: 92px; padding: 16px 17px; }
+    .summary-card span { display: block; color: var(--muted); font-size: 12px; }
+    .summary-card strong { display: block; margin-top: 9px; color: var(--blue); font-size: 25px; line-height: 1; }
+    .section-title { margin: 0 0 12px; color: var(--blue-deep); font-size: 17px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .quick-card { display: block; min-height: 115px; padding: 17px; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 3px; color: inherit; background: var(--paper); text-align: left; text-decoration: none; }
+    .quick-card:hover { border-color: #b7c8dc; background: #fbfcfe; }
+    .quick-card strong { display: block; margin-bottom: 8px; color: var(--blue); font-size: 14px; }
+    .quick-card span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .notice { margin-top: 17px; padding: 12px 14px; border-left: 3px solid var(--orange); color: #596a7e; background: #fff8f0; font-size: 12px; line-height: 1.55; }
+    .notice strong { color: var(--ink); }
+    .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .guide-card { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--line); border-top: 3px solid var(--orange); border-radius: 4px; background: #fff; }
+    .guide-card h2 { margin: 0; color: var(--blue); font-size: 16px; }
+    .guide-card p { margin: 8px 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .guide-card ul { margin: 8px 0 16px; padding-left: 18px; color: #4c5f76; font-size: 12px; line-height: 1.55; }
+    .guide-card li { margin-bottom: 7px; }
+    .guide-card .button-secondary { align-self: flex-start; margin-top: auto; }
+    .guide-callout { margin-top: 14px; padding: 14px 16px; border-left: 4px solid var(--blue); color: #506078; background: var(--blue-soft); font-size: 12px; line-height: 1.6; }
+    .guide-callout strong { color: var(--blue-deep); }
+    .acknowledgment-controls { margin-bottom: 16px; }
+    .acknowledgment-controls .panel-heading { margin-bottom: 12px; }
+    .acknowledgment-controls .form-grid { gap: 11px; }
+    .acknowledgment-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; }
+    .acknowledgment-actions p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .acknowledgment-document { max-width: 850px; margin: 0 auto; padding: 32px; border: 1px solid var(--line); background: #fff; }
+    .acknowledgment-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 3px solid var(--blue); }
+    .acknowledgment-header img { width: 140px; height: auto; }
+    .acknowledgment-header p { margin: 0 0 6px; color: var(--muted); font-size: 10px; text-align: right; }
+    .acknowledgment-header h2 { max-width: 460px; margin: 0; color: var(--blue); font-size: 19px; line-height: 1.3; text-align: right; }
+    .acknowledgment-identification { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 19px 0; border: 1px solid var(--line); }
+    .acknowledgment-identification div { min-height: 58px; padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .acknowledgment-identification span { display: block; color: var(--muted); font-size: 10px; }
+    .acknowledgment-identification strong { display: block; margin-top: 5px; color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
+    .acknowledgment-document h3 { margin: 20px 0 8px; color: var(--blue-deep); font-size: 14px; }
+    .acknowledgment-document > p { margin: 9px 0; color: #35485f; font-size: 12px; line-height: 1.7; }
+    .training-reference-table th, .training-reference-table td { padding: 7px 8px; font-size: 10px; }
+    .training-guidance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .training-guidance-grid h3 { margin-top: 16px; }
+    .training-guidance-grid ol, .training-guidance-grid ul { margin: 6px 0 8px; padding-left: 18px; color: #35485f; font-size: 11px; line-height: 1.55; }
+    .training-guidance-grid li { margin-bottom: 4px; }
+    .training-guidance-grid p { margin: 8px 0; color: #35485f; font-size: 11px; line-height: 1.55; }
+    .acknowledgment-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 60px; }
+    .acknowledgment-signature { text-align: center; }
+    .acknowledgment-signature div { height: 28px; border-bottom: 1px solid #53647a; }
+    .acknowledgment-signature strong { display: block; margin-top: 8px; color: var(--ink); font-size: 11px; }
+    .acknowledgment-signature span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .acknowledgment-footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    .panel { padding: 18px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 13px; }
+    .field { display: grid; gap: 6px; min-width: 135px; }
+    .field label, .field-label { color: #485a70; font-size: 12px; font-weight: 600; }
+    .field input, .field select, .toolbar input, .toolbar select {
+      min-height: 38px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 3px; outline: none; color: var(--ink); background: #fff; font-size: 13px;
+    }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(7,59,130,.12); }
+    .field-grow { flex: 1 1 250px; }
+    .result-count { margin-left: auto; padding-bottom: 9px; color: var(--muted); font-size: 12px; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { position: sticky; top: 0; padding: 10px 11px; color: #fff; background: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .025em; white-space: nowrap; }
+    td { padding: 9px 11px; border-bottom: 1px solid #e8edf2; color: #33465e; font-size: 12px; vertical-align: middle; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td.product-name { min-width: 250px; color: #203854; font-weight: 600; }
+    td.code { color: #65758b; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.numeric { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .subtle { color: var(--muted); }
+    .table-button { padding: 6px 9px; border: 1px solid #9aacc2; border-radius: 3px; color: var(--blue); background: #fff; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .table-button:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .family-label { color: #485d78; }
+
+    .calculator-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 16px; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .panel-heading h3 { margin: 0; color: var(--blue-deep); font-size: 16px; }
+    .panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .wide { grid-column: 1 / -1; }
+    .field select, .field input { width: 100%; }
+    .pallet-type { display: inline-flex; align-items: center; min-height: 27px; padding: 5px 8px; border: 1px solid #d5dfeb; border-radius: 3px; color: #4b5c72; background: #f8fafc; font-size: 11px; font-weight: 600; }
+    .capacity-note { min-height: 35px; margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .button-primary, .button-secondary {
+      display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 9px 15px; border: 0; border-radius: 3px; font-size: 12px; font-weight: 700; text-decoration: none;
+    }
+    .button-primary { color: #fff; background: var(--red); }
+    .button-primary:hover { background: #bd222b; }
+    .button-secondary { border: 1px solid #aebdd0; color: var(--blue); background: #fff; }
+    .button-secondary:hover { background: var(--blue-soft); }
+    .result-panel { border-top: 4px solid var(--orange); }
+    .result-hero { display: flex; align-items: baseline; gap: 9px; margin: 2px 0 16px; }
+    .result-hero strong { color: var(--blue); font-size: 46px; line-height: 1; }
+    .result-hero span { color: #50647e; font-size: 13px; }
+    .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .stat-card { min-height: 69px; padding: 11px; }
+    .stat-card span { display: block; color: var(--muted); font-size: 10px; }
+    .stat-card strong { display: block; margin-top: 6px; color: var(--ink); font-size: 17px; }
+    .result-detail { margin: 12px 0 0; padding: 10px 11px; border-left: 3px solid var(--blue); color: #53647a; background: #f1f5f9; font-size: 11px; line-height: 1.5; }
+    .visual-box { display: grid; min-height: 245px; margin-top: 12px; overflow: hidden; place-items: center; border: 1px solid #d9e3ed; background-color: #f6f9fc; background-image: linear-gradient(rgba(7,59,130,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(7,59,130,.04) 1px, transparent 1px); background-size: 22px 22px; perspective: 850px; }
+    .visual-scene { display: grid; width: 100%; min-height: 235px; place-items: center; overflow: hidden; }
+    .visual-stack { position: relative; width: min(62%, 270px); height: 92px; transform: rotateX(56deg) rotateZ(-38deg); transform-style: preserve-3d; }
+    .visual-pallet { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; padding: 2px; transform-style: preserve-3d; }
+    .pallet-runner { position: absolute; right: 0; left: 0; height: 13px; transform: translateZ(-9px); border: 1px solid #72431f; background: linear-gradient(180deg, #c78649, #925522 65%, #75421f); box-shadow: 0 5px 0 #6b3f20; }
+    .pallet-runner:nth-child(1) { top: 10%; }
+    .pallet-runner:nth-child(2) { top: 44%; }
+    .pallet-runner:nth-child(3) { top: 78%; }
+    .pallet-board { min-width: 0; border: 1px solid #79451f; background: linear-gradient(180deg, #d09455 0%, #a96630 50%, #80451f 100%); box-shadow: 0 2px 0 #6b3e20; }
+    .visual-layer { position: absolute; inset: 0; display: grid; gap: 3px; padding: 4px; transform-style: preserve-3d; border: 1px solid #8a8b83; background: #c4c4bb; box-shadow: 0 4px 0 #999990; }
+    .visual-piece { position: relative; min-width: 0; min-height: 0; border: 1px solid #92938c; border-radius: 1px; background: linear-gradient(145deg, #e0e0d9, #b2b2a9); box-shadow: 0 2px 0 #919189; }
+    .visual-piece::before, .visual-piece::after { position: absolute; z-index: 1; content: ""; }
+    .visual-piece::before { right: 1px; bottom: -5px; left: 1px; height: 5px; transform: skewX(-38deg); transform-origin: top; background: #999990; }
+    .visual-piece::after { top: 1px; right: -5px; bottom: -4px; width: 5px; transform: skewY(-38deg); transform-origin: left; background: #85867e; }
+    .visual-layer.partial { border: 0; background: transparent; box-shadow: none; }
+    .visual-layer.partial .visual-piece { border-color: #d58637; background: linear-gradient(145deg, #fff9f1, #efc69b); box-shadow: 0 2px 0 #c18a51; }
+    .visual-layer.partial .visual-piece::before { background: #d5a06d; }
+    .visual-layer.partial .visual-piece::after { background: #bd8754; }
+    .visual-message { max-width: 330px; padding: 18px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+    .visual-caption { width: min(80%, 360px); margin: 8px auto 0; color: #66778d; font-size: 10px; text-align: center; }
+    .source-caption { margin: 12px 0 0; color: #77869a; font-size: 10px; line-height: 1.5; }
+
+    .pallet-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .pallet-size-card { padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 3px; background: #fff; }
+    .pallet-size-card strong { display: block; color: var(--blue); font-size: 13px; }
+    .pallet-size-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .load-reference { margin: 20px 0; }
+    .load-reference h2 { margin: 0 0 11px; color: var(--blue-deep); font-size: 17px; }
+    .load-reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .load-reference-card { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+    .load-reference-card img { display: block; width: 100%; height: 190px; object-fit: cover; }
+    .load-reference-card div { padding: 11px 13px; }
+    .load-reference-card strong { display: block; color: var(--blue); font-size: 12px; }
+    .load-reference-card p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .table-note { margin: 10px 0 0; color: #6b7b90; font-size: 11px; line-height: 1.5; }
+
+    .sales-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 15px; }
+    .sales-sheet { max-width: 850px; margin: 0 auto; padding: 30px; border: 1px solid var(--line); background: #fff; }
+    .sales-sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 17px; border-bottom: 3px solid var(--blue); }
+    .sales-sheet-header img { width: 144px; height: auto; }
+    .sales-sheet-header h2 { margin: 0; color: var(--blue); font-size: 19px; text-align: right; }
+    .sales-sheet-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; text-align: right; }
+    .sales-product { padding: 22px 0 13px; }
+    .sales-product h3 { margin: 0 0 5px; color: var(--blue-deep); font-size: 23px; }
+    .sales-product .sales-code { color: var(--muted); font-size: 12px; }
+    .sales-spec-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin: 16px 0; border: 1px solid var(--line); }
+    .sales-spec { min-height: 68px; padding: 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sales-spec span { display: block; color: var(--muted); font-size: 10px; }
+    .sales-spec strong { display: block; margin-top: 6px; color: var(--ink); font-size: 13px; }
+    .sales-result { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 16px; background: var(--blue-soft); }
+    .sales-result span { display: block; color: var(--muted); font-size: 10px; }
+    .sales-result strong { display: block; margin-top: 5px; color: var(--blue); font-size: 18px; }
+    .sales-notes { margin-top: 17px; color: #607087; font-size: 11px; line-height: 1.6; }
+    .sales-footer { margin-top: 20px; padding-top: 11px; border-top: 1px solid var(--line); color: #738297; font-size: 10px; }
+
+    .internal-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 15px; padding: 12px 14px; border-left: 4px solid var(--red); color: #673337; background: #fff1f1; font-size: 12px; line-height: 1.5; }
+    .internal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .internal-panel h3 { margin: 0 0 10px; color: var(--blue); font-size: 14px; }
+    .internal-panel h4 { margin: 10px 0 7px; color: #53667f; font-size: 11px; }
+    .handling-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .internal-note { padding: 10px 0; border-top: 1px solid #e7edf3; white-space: pre-line; color: #43556d; font-size: 11px; line-height: 1.6; }
+    .internal-note:first-of-type { padding-top: 0; border-top: 0; }
+    .compact-table td { padding: 8px 9px; }
+    .footer { padding: 18px 0 24px; border-top: 1px solid var(--line); color: #78879b; background: #fff; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; }
+    .empty-state { padding: 24px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 850px) {
+      .welcome { grid-template-columns: 1fr 230px; }
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .quick-grid, .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .calculator-grid { grid-template-columns: 1fr; }
+      .load-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-tab.internal-tab { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 26px, 1240px); }
+      .header-main { min-height: 68px; }
+      .brand { gap: 9px; }
+      .brand img { width: 105px; }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy span, .header-contact { display: none; }
+      .nav-tab { min-height: 44px; padding: 0 13px; font-size: 12px; }
+      main { padding-top: 20px; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
+      .welcome { grid-template-columns: 1fr; }
+      .welcome-copy { padding: 26px 23px; }
+      .welcome-art { min-height: 105px; grid-template-columns: 1fr auto; justify-items: start; padding: 10px 22px; }
+      .welcome-art img { width: 115px; }
+      .welcome-art span { position: static; }
+      .summary-grid { gap: 8px; }
+      .summary-card { min-height: 82px; padding: 12px; }
+      .summary-card strong { font-size: 22px; }
+      .quick-grid, .guide-grid { grid-template-columns: 1fr; }
+      .load-reference-grid { grid-template-columns: 1fr; }
+      .panel { padding: 13px; }
+      .toolbar { align-items: stretch; }
+      .toolbar .field { min-width: 100%; }
+      .result-count { margin-left: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .pallet-sizes, .internal-grid { grid-template-columns: 1fr; }
+      .handling-columns { grid-template-columns: 1fr; gap: 0; }
+      .sales-sheet { padding: 18px 13px; }
+      .sales-spec-grid { grid-template-columns: 1fr 1fr; }
+      .sales-result { grid-template-columns: 1fr; }
+      .sales-sheet-header img { width: 112px; }
+      .sales-sheet-header h2 { font-size: 16px; }
+      .acknowledgment-actions, .internal-banner { align-items: flex-start; flex-direction: column; }
+      .training-guidance-grid { grid-template-columns: 1fr; gap: 0; }
+      .acknowledgment-identification, .acknowledgment-signatures { grid-template-columns: 1fr; }
+      .acknowledgment-document { padding: 18px 13px; }
+      .acknowledgment-header { align-items: flex-start; flex-direction: column; }
+      .acknowledgment-header h2, .acknowledgment-header p { text-align: left; }
+      .acknowledgment-header img { width: 112px; }
+      .acknowledgment-signatures { gap: 38px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media print {
+      body { color: #17283e; background: #fff; }
+      .site-header, .footer, .page-heading, .sales-tools, .screen-only { display: none !important; }
+      main { min-height: 0; padding: 0; }
+      .container { width: 100%; }
+      .tab-panel { display: none !important; }
+      #tab-ventas { display: block !important; }
+      body.printing-training #tab-ventas { display: none !important; }
+      body.printing-training #tab-acuse { display: block !important; }
+      .sales-sheet { max-width: none; margin: 0; padding: 0; border: 0; }
+      .sales-sheet-header, .sales-spec-grid, .sales-result { break-inside: avoid; }
+      body.printing-training .acknowledgment-document { max-width: none; margin: 0; padding: 0; border: 0; }
+      body.printing-training .acknowledgment-header,
+      body.printing-training .acknowledgment-identification,
+      body.printing-training .training-reference-table,
+      body.printing-training .training-guidance-grid,
+      body.printing-training .acknowledgment-signatures { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="#" data-open-tab="inicio" aria-label="Trivasa, inicio">
+        <img src="material/Logo Trivasa.png" alt="Trivasa · Construye Confianza">
+        <span class="brand-copy"><strong>Catálogo y logística</strong><span>Materiales para construir</span></span>
+      </a>
+      <div class="header-contact">TRIVASA · Construye Confianza</div>
+    </div>
+    <nav class="container navigation" aria-label="Secciones principales" role="tablist">
+      <button class="nav-tab" type="button" role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="catalogo" aria-selected="false">Catálogo</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="calculadora" aria-selected="false">Calcular pedido</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="entarimados" aria-selected="false">Entarimados</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="ventas" aria-selected="false">Ficha para ventas</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="guia" aria-selected="false">Guía comercial</button>
+      <button class="nav-tab" type="button" role="tab" data-tab="acuse" aria-selected="false">Capacitación</button>
+      <button class="nav-tab internal-tab" type="button" role="tab" data-tab="operacion" aria-selected="false">Operación interna</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container tab-panel" id="tab-inicio" role="tabpanel">
+      <div class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow">TRIVASA · Área de logística</p>
+          <h1>Catálogo de materiales y preparación de pedidos</h1>
+          <p>Consulta productos, configuraciones de tarima y capacidades de carga. Usa la ficha para compartir información de producto con Ventas.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <img src="material/Logo Trivasa.png" alt="">
+          <span>Construye confianza</span>
+        </div>
+      </div>
+      <div class="summary-grid" aria-label="Resumen del catálogo">
+        <div class="summary-card"><span>Productos en el catálogo</span><strong id="summary-products">—</strong></div>
+        <div class="summary-card"><span>Con acomodo documentado</span><strong id="summary-palletized">—</strong></div>
+        <div class="summary-card"><span>Referencias de entarimado</span><strong id="summary-loads">—</strong></div>
+        <div class="summary-card"><span>Tipos de tarima</span><strong>2</strong></div>
+      </div>
+      <h2 class="section-title">Accesos rápidos</h2>
+      <div class="quick-grid">
+        <button class="quick-card" type="button" data-open-tab="catalogo"><strong>Explorar catálogo</strong><span>Busca por clave, nombre, familia o medida; incluye fabricados y comercialización.</span></button>
+        <button class="quick-card" type="button" data-open-tab="calculadora"><strong>Calcular un pedido</strong><span>Estima tarimas y sobrante usando la capacidad configurada para cada producto.</span></button>
+        <button class="quick-card" type="button" data-open-tab="ventas"><strong>Preparar ficha para Ventas</strong><span>Imprime la ficha del producto o guárdala en PDF desde el navegador.</span></button>
+        <button class="quick-card" type="button" data-open-tab="guia"><strong>Consultar guía comercial</strong><span>Revisa cómo interpretar la información y qué validar antes de confirmar un pedido.</span></button>
+      </div>
+      <div class="notice"><strong>Información de consulta:</strong> las existencias y los costos no se muestran como disponibilidad ni precio vigente. Confirma los datos comerciales con Ventas. La pestaña de operación contiene notas internas.</div>
+    </section>
+
+    <section class="container tab-panel" id="tab-catalogo" role="tabpanel" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Productos Trivasa</p><h1>Catálogo de materiales</h1><p>Artículos de productos fabricados y de comercialización disponibles en el catálogo.</p></div>
+        <span class="source-tag">Sin precios ni existencias</span>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="field field-grow"><label for="catalog-search">Buscar producto</label><input id="catalog-search" type="search" placeholder="Clave, descripción, familia o medida"></div>
+          <div class="field"><label for="catalog-family">Familia</label><select id="catalog-family"><option value="">Todas las familias</option></select></div>
+          <div class="result-count" id="catalog-count" aria-live="polite"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Clave</th><th>Descripción</th><th>Familia</th><th>Medida nominal</th><th>Acomodo registrado</th><th>Tarima</th><th></th></tr></thead>
+            <tbody id="catalog-rows"></tbody>
+          </table>
+          <div class="empty-state" id="catalog-empty" hidden>No hay productos que coincidan con la búsqueda.</div>
+        </div>
+        <p class="table-note">Las medidas visibles provienen de la descripción del artículo o de su ficha técnica. Si un acomodo no aparece, queda pendiente de confirmar con Logística.</p>
+      </div>
+    </section>
+
+    <section class="container tab-panel" id="tab-calculadora" role="tabpanel" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Planeación de carga</p><h1>Calcular pedido</h1><p>Selecciona un artículo y consulta tarimas completas, unidades en la última tarima y espacio disponible.</p></div>
+        <span class="source-tag">Capacidades registradas</span>
+      </div>
+      <div class="calculator-grid">
+        <section class="panel" aria-labelledby="calc-config-title">
+          <div class="panel-heading"><div><h3 id="calc-config-title">Datos del pedido</h3><p>Los valores de acomodo se pueden ajustar si la estiba real cambia.</p></div></div>
+          <div class="form-grid">
+            <div class="field wide"><label for="calc-product">Producto</label><select id="calc-product"></select></div>
+            <div class="field"><label for="calc-quantity">Cantidad solicitada</label><input id="calc-quantity" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            <div class="field"><label for="calc-truck">Referencia de entarimado</label><select id="calc-truck"><option value="18t">Full / 18 t</option><option value="12t">12 t</option><option value="10t">10 t o más</option></select></div>
+            <div class="field" id="bed-field"><label for="calc-per-bed">Unidades por cama</label><input id="calc-per-bed" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div class="field" id="layers-field"><label for="calc-layers">Camas por tarima</label><input id="calc-layers" type="number" min="1" step="1" inputmode="numeric"></div>
+            <div class="field wide"><label for="calc-capacity">Unidades por tarima</label><input id="calc-capacity" type="number" min="1" step="1" inputmode="numeric" aria-describedby="calc-capacity-note"></div>
+          </div>
+          <div class="capacity-note" id="calc-capacity-note" aria-live="polite"></div>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:13px"><span class="pallet-type" id="calc-pallet-type">Tarima estándar</span><span class="subtle" id="calc-weight"></span></div>
+        </section>
+        <section class="panel result-panel" aria-labelledby="calc-result-title">
+          <div class="panel-heading"><div><h3 id="calc-result-title">Resultado de carga</h3><p id="calc-product-caption">Bovedilla XN 15X25X56</p></div></div>
+          <div class="result-hero"><strong id="calc-pallet-total">0</strong><span id="calc-pallet-unit">tarimas estándar</span></div>
+          <div class="result-stats">
+            <div class="stat-card"><span>Tarimas completas</span><strong id="calc-full">0</strong></div>
+            <div class="stat-card"><span id="calc-last-label">Sobrante</span><strong id="calc-last">0</strong></div>
+            <div class="stat-card"><span>Capacidad por tarima</span><strong id="calc-capacity-result">84</strong></div>
+            <div class="stat-card"><span>Espacios libres en la última</span><strong id="calc-free">—</strong></div>
+          </div>
+          <p class="result-detail" id="calc-detail">Ingresa una cantidad para obtener el número de tarimas.</p>
+          <div class="visual-box" id="calc-visual" role="img" aria-label="Representación 3D de la última tarima"></div>
+          <p class="visual-caption" id="calc-visual-caption">Representación de referencia · no es plano de estiba.</p>
+          <p class="source-caption" id="calc-source"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="container tab-panel" id="tab-entarimados" role="tabpanel" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Capacidades y equipo</p><h1>Entarimados</h1><p>Consulta la capacidad configurada para cada producto y tipo de unidad de transporte.</p></div>
+        <span class="source-tag">Configuración de entarimados</span>
+      </div>
+      <div class="pallet-sizes">
+        <div class="pallet-size-card"><strong>Tarima estándar</strong><span>1.10 × 1.20 m · logística de producto fabricado</span></div>
+        <div class="pallet-size-card"><strong>Tarima cementera</strong><span>1.20 × 1.00 m · productos empacados en bulto</span></div>
+      </div>
+      <section class="load-reference" aria-labelledby="load-reference-title">
+        <h2 id="load-reference-title">Referencias visuales de carga</h2>
+        <div class="load-reference-grid">
+          <article class="load-reference-card">
+            <img src="material/referencias-carga/carga-montacargas.jpeg" alt="Montacargas preparando una carga de producto en tarimas">
+            <div><strong>Preparación con montacargas</strong><p>Referencia de manejo y acomodo de cargas paletizadas.</p></div>
+          </article>
+          <article class="load-reference-card">
+            <img src="material/referencias-carga/block-en-tarima-camion.jpeg" alt="Camión de plataforma con bloques acomodados en tarimas">
+            <div><strong>Producto sobre tarimas</strong><p>Bloques estibados para su traslado en plataforma.</p></div>
+          </article>
+          <article class="load-reference-card">
+            <img src="material/referencias-carga/carga-plataformas.jpeg" alt="Dos camiones de plataforma con carga de bloques">
+            <div><strong>Carga en plataforma</strong><p>Vista de producto paletizado durante el transporte.</p></div>
+          </article>
+        </div>
+      </section>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="field field-grow"><label for="loads-search">Buscar en entarimados</label><input id="loads-search" type="search" placeholder="Producto o clave"></div>
+          <div class="field"><label for="loads-family">Familia</label><select id="loads-family"><option value="">Todas</option></select></div>
+          <div class="result-count" id="loads-count" aria-live="polite"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Clave</th><th>Producto / presentación</th><th>Peso unitario</th><th>Full / 18 t</th><th>12 t</th><th>10 t o más</th><th>Tarima</th></tr></thead>
+            <tbody id="loads-rows"></tbody>
+          </table>
+          <div class="empty-state" id="loads-empty" hidden>No hay coincidencias.</div>
+        </div>
+        <p class="table-note">Las capacidades no registradas para un transporte quedan pendientes de confirmar; no se interpretan como cero.</p>
+      </div>
+    </section>
+
+    <section class="container tab-panel" id="tab-ventas" role="tabpanel" hidden>
+      <div class="page-heading screen-only">
+        <div><p class="eyebrow">Documento para compartir</p><h1>Ficha para Ventas</h1><p>Selecciona un producto y una cantidad para preparar una ficha imprimible. Usa “Imprimir / Guardar PDF” para enviarla.</p></div>
+        <span class="source-tag">No incluye precios ni existencias</span>
+      </div>
+      <div class="panel sales-tools screen-only">
+        <div class="field field-grow"><label for="sales-product">Producto</label><select id="sales-product"></select></div>
+        <div class="field"><label for="sales-quantity">Cantidad solicitada</label><input id="sales-quantity" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="sales-truck">Unidad de referencia</label><select id="sales-truck"><option value="18t">Full / 18 t</option><option value="12t">12 t</option><option value="10t">10 t o más</option></select></div>
+        <button class="button-primary" id="print-sales" type="button">Imprimir / Guardar PDF</button>
+      </div>
+      <article class="sales-sheet" aria-labelledby="sales-name">
+        <div class="sales-sheet-header">
+          <img src="material/Logo Trivasa.png" alt="Trivasa">
+          <div><h2>Información de producto</h2><p>Catálogo y preparación de pedidos</p></div>
+        </div>
+        <div class="sales-product">
+          <h3 id="sales-name">BOVEDILLA XN 15X25X56</h3>
+          <div class="sales-code" id="sales-code">Clave 47 · Bovedilla</div>
+        </div>
+        <div class="sales-spec-grid">
+          <div class="sales-spec"><span>Medida nominal</span><strong id="sales-size">15 x 25 x 56 cm</strong></div>
+          <div class="sales-spec"><span>Medida real / ficha</span><strong id="sales-real-size">15 x 24.5 x 56 cm</strong></div>
+          <div class="sales-spec"><span>Material</span><strong id="sales-material">Concreto con agregados</strong></div>
+          <div class="sales-spec"><span>Perfil</span><strong id="sales-profile">3 huecos · R-45</strong></div>
+          <div class="sales-spec"><span>Peso de referencia</span><strong id="sales-weight">22.5 kg por pieza · peso de referencia</strong></div>
+          <div class="sales-spec"><span>Acomodo documentado</span><strong id="sales-pack">14 por cama × 6 camas = 84 por tarima</strong></div>
+        </div>
+        <div class="sales-result">
+          <div><span>Cantidad solicitada</span><strong id="sales-quantity-value">0 piezas</strong></div>
+          <div><span>Tarimas estimadas</span><strong id="sales-pallets-value">0 tarimas estándar</strong></div>
+          <div><span>Sobrante en última tarima</span><strong id="sales-leftover-value">0 piezas</strong></div>
+        </div>
+        <p class="sales-notes" id="sales-notes"></p>
+        <div class="sales-footer">Documento de consulta. Confirma con Ventas la disponibilidad y con Logística la estiba antes de confirmar el pedido.</div>
+      </article>
+    </section>
+
+    <section class="container tab-panel" id="tab-guia" role="tabpanel" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Referencia para Ventas y compradores</p><h1>Guía comercial</h1><p>Orientación para interpretar la información de los productos y validar los datos importantes antes de confirmar un pedido.</p></div>
+        <span class="source-tag">Consulta de producto</span>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h2>Información del producto</h2>
+          <p>La ficha y el catálogo pueden mostrar los siguientes datos, según la información disponible para cada artículo:</p>
+          <ul>
+            <li>Clave, descripción, familia y presentación.</li>
+            <li>Medida nominal y medida técnica, cuando se especifican.</li>
+            <li>Material, perfil y peso de referencia, si corresponde.</li>
+            <li>Acomodo y cantidad estimada por tarima, cuando está configurado.</li>
+          </ul>
+          <button class="button-secondary" type="button" data-open-tab="catalogo">Consultar catálogo</button>
+        </article>
+        <article class="guide-card">
+          <h2>Capacidad y entarimado</h2>
+          <p>Las capacidades ayudan a planear el espacio y el transporte; deben tratarse como una referencia de preparación.</p>
+          <ul>
+            <li>La tarima estándar se usa como referencia para producto fabricado.</li>
+            <li>La tarima cementera corresponde a productos empacados en bulto.</li>
+            <li>El cálculo estima tarimas completas, unidades restantes y espacio libre.</li>
+            <li>Todo dato pendiente debe validarse con Logística antes del embarque.</li>
+          </ul>
+          <button class="button-secondary" type="button" data-open-tab="entarimados">Ver entarimados</button>
+        </article>
+        <article class="guide-card">
+          <h2>Validaciones antes de confirmar</h2>
+          <p>Para evitar diferencias entre lo cotizado y lo preparado, confirma con las áreas correspondientes:</p>
+          <ul>
+            <li>Clave exacta, medida y presentación solicitada.</li>
+            <li>Precio vigente, disponibilidad y fecha de entrega con Ventas.</li>
+            <li>Especificación técnica con la ficha vigente del producto.</li>
+            <li>Cantidad por tarima, tipo de transporte y condiciones de carga con Logística.</li>
+          </ul>
+          <button class="button-secondary" type="button" data-open-tab="ventas">Preparar ficha de producto</button>
+        </article>
+      </div>
+      <div class="guide-callout"><strong>Alcance de esta guía:</strong> la información del catálogo es de consulta y no sustituye una cotización formal, una ficha técnica vigente ni la confirmación de disponibilidad y embarque por parte de Trivasa.</div>
+    </section>
+
+    <section class="container tab-panel" id="tab-acuse" role="tabpanel" hidden>
+      <div class="page-heading screen-only">
+        <div><p class="eyebrow">Formación interna</p><h1>Constancia de capacitación</h1><p>Repasa la ruta de consulta de materiales y logística, y registra la capacitación del colaborador.</p></div>
+        <span class="source-tag">Uso interno</span>
+      </div>
+      <form class="panel acknowledgment-controls screen-only" id="training-form">
+        <div class="panel-heading"><div><h3>Datos de la capacitación</h3><p>Los campos con asterisco son necesarios para generar el documento.</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label for="training-participant">Nombre del colaborador *</label><input id="training-participant" type="text" maxlength="120" required></div>
+          <div class="field"><label for="training-area">Área o puesto</label><input id="training-area" type="text" maxlength="120"></div>
+          <div class="field"><label for="training-instructor">Instructor o encargado *</label><input id="training-instructor" type="text" maxlength="120" required></div>
+          <div class="field"><label for="training-date">Fecha de capacitación *</label><input id="training-date" type="date" required></div>
+        </div>
+        <div class="acknowledgment-actions">
+          <p>La constancia registra la capacitación; no sustituye el apoyo de un encargado ante dudas o excepciones.</p>
+          <button class="button-primary" id="print-training" type="button">Imprimir / Guardar PDF</button>
+        </div>
+      </form>
+      <article class="acknowledgment-document" aria-labelledby="acknowledgment-title">
+        <header class="acknowledgment-header">
+          <img src="material/Logo Trivasa.png" alt="Trivasa">
+          <div><p>TRIVASA · Construye Confianza</p><h2 id="acknowledgment-title">Constancia de capacitación y consulta de materiales</h2></div>
+        </header>
+        <div class="acknowledgment-identification">
+          <div><span>Colaborador</span><strong id="training-participant-output">Pendiente de completar</strong></div>
+          <div><span>Área o puesto</span><strong id="training-area-output">No indicada</strong></div>
+          <div><span>Instructor o encargado</span><strong id="training-instructor-output">Pendiente de completar</strong></div>
+          <div><span>Fecha de capacitación</span><strong id="training-date-output">Pendiente de completar</strong></div>
+        </div>
+        <h3>Referencias de entarimado de consulta frecuente</h3>
+        <p>Confirma siempre el producto y el tipo de transporte seleccionado. Estas capacidades sirven como referencia inicial:</p>
+        <div class="table-wrap training-reference-table">
+          <table>
+            <thead><tr><th>Producto / clave</th><th>Acomodo base</th><th>Full / 18 t</th><th>12 t</th><th>10 t o más</th></tr></thead>
+            <tbody id="training-reference-rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Bovedilla y block usan tarima estándar. Los productos empacados en bulto pueden requerir tarima cementera; consulta su configuración antes de calcular.</p>
+        <div class="training-guidance-grid">
+          <section>
+            <h3>Ruta para resolver dudas habituales</h3>
+            <ol>
+              <li>Busca el producto por clave o descripción en el Catálogo.</li>
+              <li>Revisa medidas, presentación y ficha técnica disponible.</li>
+              <li>Consulta Entarimados y usa Calcular pedido con la cantidad y transporte correctos.</li>
+              <li>Confirma precio, existencia y fecha de entrega con Ventas.</li>
+            </ol>
+          </section>
+          <section>
+            <h3>Cuándo consultar al encargado</h3>
+            <ul>
+              <li>El dato está pendiente, no coincide o el producto no aparece.</li>
+              <li>La carga requiere una estiba o transporte no contemplado.</li>
+              <li>Hay una duda técnica, de seguridad o una excepción operativa.</li>
+            </ul>
+            <p>No inventes ni supongas capacidades. Escala esos casos a Ventas, Logística o al responsable correspondiente.</p>
+          </section>
+        </div>
+        <h3>Constancia de capacitación</h3>
+        <p>Con mi firma confirmo que recibí esta orientación y conozco la ruta para consultar la información disponible de productos, entarimados, cálculo de pedidos y ventas. Me comprometo a revisar estas herramientas antes de escalar preguntas generales repetitivas.</p>
+        <p>Entiendo que esta guía no reemplaza la supervisión: los datos faltantes, contradictorios, técnicos, de seguridad o fuera del procedimiento deben consultarse con el responsable correspondiente. Esta constancia registra la capacitación y no limita el derecho a solicitar apoyo.</p>
+        <div class="acknowledgment-signatures">
+          <div class="acknowledgment-signature"><div></div><strong>Firma del colaborador</strong><span>Nombre y firma</span></div>
+          <div class="acknowledgment-signature"><div></div><strong>Firma del instructor o encargado</strong><span>Nombre y firma</span></div>
+        </div>
+        <div class="acknowledgment-footer">Constancia interna de capacitación. Mantén esta guía disponible para futuras consultas y actualízala cuando cambien los procedimientos.</div>
+      </article>
+    </section>
+
+    <section class="container tab-panel" id="tab-operacion" role="tabpanel" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">Consulta interna</p><h1>Operación y referencias</h1><p>Claves de almacén, manejo de carga y equipo para consulta de Logística.</p></div>
+        <span class="source-tag">Uso interno · no compartir con clientes</span>
+      </div>
+      <div class="internal-banner"><div><strong>Información interna.</strong> Esta sección contiene instrucciones operativas y referencias de clientes. Verifica las indicaciones vigentes antes de preparar cada viaje.</div><button class="button-secondary" type="button" data-open-tab="acuse">Capacitación y constancia</button></div>
+      <div class="internal-grid">
+        <section class="panel internal-panel"><h3>Indicaciones de carga y fleteras</h3><div id="handling-notes"></div></section>
+        <section class="panel internal-panel"><h3>Almacenes y claves</h3><div class="table-wrap"><table class="compact-table"><thead><tr><th>Clave</th><th>Descripción</th></tr></thead><tbody id="warehouse-rows"></tbody></table></div></section>
+        <section class="panel internal-panel"><h3>Sucursales y almacenes</h3><div class="table-wrap"><table class="compact-table"><thead><tr><th>Sucursal</th><th>Almacén</th><th>Nota operativa</th></tr></thead><tbody id="branch-rows"></tbody></table></div></section>
+        <section class="panel internal-panel"><h3>Equipo y artículos de logística</h3><p class="table-note">Listado de referencia; no representa existencias actuales.</p><div class="table-wrap"><table class="compact-table"><thead><tr><th>Clave</th><th>Descripción</th></tr></thead><tbody id="tools-rows"></tbody></table></div></section>
+        <section class="panel internal-panel"><h3>Notas de operación</h3><div class="internal-note" id="operation-rejection"></div><div class="internal-note" id="operation-bulk"></div><h3 style="margin-top:16px">Presentaciones tubiflex</h3><div class="table-wrap"><table class="compact-table"><thead><tr><th>Clave</th><th>Producto</th><th>MPRO</th><th>FIS</th></tr></thead><tbody id="packaging-rows"></tbody></table></div></section>
+      </div>
+      <p class="source-caption" id="internal-source-dates"></p>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><span>TRIVASA · Construye Confianza</span><span>Consulta de catálogo y logística · Verifica los datos operativos antes del embarque.</span></div></footer>
+
+  <script src="material/catalogo-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var data = window.TRIVASA_DATA;
+      if (!data) {
+        document.body.innerHTML = "<main style='padding:32px;font-family:Arial,sans-serif'><h1>No se pudo cargar el catálogo</h1><p>Confirma que material/catalogo-data.js esté junto a esta página.</p></main>";
+        return;
+      }
+
+      var technical = {
+        "47": {
+          material: "Concreto con agregados seleccionados",
+          profile: "3 huecos · R-45",
+          nominal: "15 x 25 x 56 cm",
+          real: "15 x 24.5 x 56 cm",
+          weight: "22 ± 0.5 kg por pieza (ficha)",
+          absorption: "≤ 12 %",
+          strength: "45 kg/cm²",
+          tone: "Crema y gris claro",
+          sheet: "material/ficha tecnica bovedilla 15x25x56.pdf"
+        },
+        "42": {
+          material: "Concreto: cemento, arena, grava y agua",
+          profile: "3 huecos · R-40",
+          nominal: "15 x 20 x 40 cm",
+          real: "14.5 x 19.5 x 39.5 cm",
+          weight: "Consultar ficha",
+          sheet: "material/ficha tecnica block 15x20x40.pdf"
+        }
+      };
+      var truckProperties = { "18t": "capacity18t", "12t": "capacity12t", "10t": "capacity10t" };
+      var truckLabels = { "18t": "Full / 18 t", "12t": "12 t", "10t": "10 t o más" };
+      var seenLoads = {};
+      var loads = data.loads.filter(function (item) {
+        var key = item.code ? "code:" + item.code : "name:" + item.name.trim().toUpperCase();
+        if (seenLoads[key]) return false;
+        seenLoads[key] = true;
+        return true;
+      });
+
+      function makeCommercialItem(item) {
+        var isBag = item.unit === "Bulto" || /BULTO/.test(item.name);
+        var palletType = isBag ? "cementera" : "";
+        var isAggregateBag = isBag && /GRAVA|GRAVILLA|POLVO/.test(item.name);
+        return {
+          code: item.code,
+          name: item.name,
+          family: item.family,
+          unit: item.unit,
+          dimensions: "",
+          piecesPerBed: null,
+          bedsPerPallet: null,
+          piecesPerPallet: null,
+          palletType: palletType || "por confirmar",
+          source: item.source,
+          aggregateBag: isAggregateBag
+        };
+      }
+
+      var catalogMap = {};
+      data.products.forEach(function (item) { catalogMap[item.code] = Object.assign({}, item); });
+      data.commercial.forEach(function (item) {
+        var existing = catalogMap[item.code];
+        if (existing) {
+          existing.unit = item.unit;
+          existing.commercial = true;
+          if (item.unit === "Bulto") existing.palletType = "cementera";
+        } else {
+          catalogMap[item.code] = makeCommercialItem(item);
+        }
+      });
+      var catalog = Object.keys(catalogMap).map(function (key) { return catalogMap[key]; });
+      catalog.sort(function (a, b) { return a.family.localeCompare(b.family, "es") || a.name.localeCompare(b.name, "es"); });
+
+      function byId(id) { return document.getElementById(id); }
+      function formatNumber(value) { return new Intl.NumberFormat("es-MX", { maximumFractionDigits: 2 }).format(value); }
+      function safeText(value, fallback) { return value === null || value === undefined || value === "" ? (fallback || "Pendiente de confirmar") : String(value); }
+      function formatUnits(item, count) {
+        var units = { "Pieza": ["pieza", "piezas"], "Bulto": ["bulto", "bultos"], "Paquete": ["paquete", "paquetes"], "kg": ["kg", "kg"], "m²": ["m²", "m²"] };
+        var forms = units[item.unit] || ["unidad", "unidades"];
+        return forms[count === 1 ? 0 : 1];
+      }
+      function formatLoadWeight(load) {
+        if (!load || !load.weightKg) return load && load.weightNote ? load.weightNote : "—";
+        return formatNumber(load.weightKg) + (/^viga x ml/i.test(load.name) ? " kg por metro lineal" : " kg por pieza");
+      }
+      function codeSort(a, b) { return String(a.code).localeCompare(String(b.code), "es", { numeric: true }); }
+      function normalize(value) { return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+      function findLoad(item) {
+        var exact = item.code ? loads.find(function (load) { return load.code === item.code; }) : null;
+        if (exact) return exact;
+        var name = normalize(item.name);
+        if ((item.unit === "Bulto" || /bulto/.test(name)) && /grava|gravilla|polvo/.test(name)) {
+          return loads.find(function (load) { return normalize(load.name).indexOf("agregados embolsado") === 0; }) || null;
+        }
+        if (/cemento/.test(name) && /25\s*kg/.test(name)) return loads.find(function (load) { return normalize(load.name).indexOf("cementos") === 0; }) || null;
+        if (/^cal/.test(name) && /25\s*kg/.test(name)) return loads.find(function (load) { return normalize(load.name) === "cal"; }) || null;
+        if (/pega/.test(name) && /20\s*kg/.test(name)) return loads.find(function (load) { return normalize(load.name) === "pegazulejo"; }) || null;
+        if (/masilla fina/.test(name) && /40\s*kg/.test(name)) return loads.find(function (load) { return normalize(load.name).indexOf("masilla fina") === 0; }) || null;
+        if (/masilla/.test(name) && /20\s*kg/.test(name)) return loads.find(function (load) { return normalize(load.name).indexOf("masilla") === 0 && /20/.test(load.weightNote); }) || null;
+        if (item.family === "Vigas") return loads.find(function (load) { return normalize(load.name).indexOf("viga x ml") === 0; }) || null;
+        return null;
+      }
+
+      function getPalletInfo(item, truck) {
+        var load = findLoad(item);
+        var capacity = null;
+        var source = "";
+        if (load) {
+          capacity = load[truckProperties[truck]];
+          source = load.source + " · " + truckLabels[truck];
+        } else if (item.piecesPerPallet) {
+          capacity = item.piecesPerPallet;
+          source = item.source || "Configuración de tarima";
+        }
+        return { load: load, capacity: capacity, source: source };
+      }
+
+      function getSelected(code) {
+        return catalog.find(function (item) { return item.code === String(code); }) || catalog[0];
+      }
+
+      function getPalletType(item) {
+        if (item.palletType === "cementera" || item.palletType === "estándar") return item.palletType;
+        if (item.unit === "Bulto" || /BULTO/.test(item.name)) return "cementera";
+        return "por confirmar";
+      }
+
+      function formatPalletType(item, count) {
+        var type = getPalletType(item);
+        var noun = count === 1 ? "tarima" : "tarimas";
+        if (type === "cementera" && count !== 1) type = "cementeras";
+        return count + " " + noun + (type === "por confirmar" ? " · tipo por confirmar" : " " + type);
+      }
+
+      function productOption(item) {
+        return item.code + " · " + item.name;
+      }
+
+      function populateProductSelect(select) {
+        var sorted = catalog.slice().sort(codeSort);
+        sorted.forEach(function (item) {
+          var option = document.createElement("option");
+          option.value = item.code;
+          option.textContent = productOption(item);
+          select.appendChild(option);
+        });
+        if (catalogMap["47"]) select.value = "47";
+      }
+
+      function setTab(tabName, updateHash) {
+        var validName = document.getElementById("tab-" + tabName) ? tabName : "inicio";
+        document.querySelectorAll(".tab-panel").forEach(function (panel) {
+          panel.hidden = panel.id !== "tab-" + validName;
+        });
+        document.querySelectorAll(".nav-tab").forEach(function (tab) {
+          tab.setAttribute("aria-selected", String(tab.dataset.tab === validName));
+        });
+        if (updateHash !== false && window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + validName);
+      }
+
+      document.querySelectorAll(".nav-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () { setTab(tab.dataset.tab); });
+      });
+      document.querySelectorAll("[data-open-tab]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          setTab(button.dataset.openTab);
+        });
+      });
+
+      function fillSelect(select, values) {
+        values.sort(function (a, b) { return a.localeCompare(b, "es"); }).forEach(function (value) {
+          var option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+      }
+
+      function renderCatalog() {
+        var search = normalize(byId("catalog-search").value);
+        var family = byId("catalog-family").value;
+        var filtered = catalog.filter(function (item) {
+          var text = normalize([item.code, item.name, item.family, item.dimensions].join(" "));
+          return (!search || text.indexOf(search) !== -1) && (!family || item.family === family);
+        });
+        var body = byId("catalog-rows");
+        body.replaceChildren();
+        byId("catalog-count").textContent = filtered.length + (filtered.length === 1 ? " artículo" : " artículos");
+        byId("catalog-empty").hidden = filtered.length !== 0;
+        filtered.forEach(function (item) {
+          var tr = document.createElement("tr");
+          var load = getPalletInfo(item, "18t");
+          var bedText = item.piecesPerBed && item.bedsPerPallet
+            ? formatNumber(item.piecesPerBed) + " × " + formatNumber(item.bedsPerPallet)
+            : "";
+          var capacity = load.capacity || item.piecesPerPallet;
+          var type = item.palletType === "cementera" ? "Cementera" : item.palletType === "estándar" ? "Estándar" : "Por definir";
+          var columns = [
+            [item.code, "code"],
+            [item.name, "product-name"],
+            [item.family, "family-label"],
+            [item.dimensions || "", "subtle"],
+            [bedText ? bedText + (capacity ? " = " + formatNumber(capacity) : "") : capacity ? formatNumber(capacity) + " por tarima" : "Pendiente de confirmar", "numeric"],
+            [type, ""]
+          ];
+          columns.forEach(function (column) {
+            var td = document.createElement("td");
+            td.className = column[1];
+            td.textContent = safeText(column[0], "—");
+            tr.appendChild(td);
+          });
+          var actionCell = document.createElement("td");
+          var action = document.createElement("button");
+          action.className = "table-button";
+          action.type = "button";
+          action.textContent = "Ficha";
+          action.dataset.productCode = item.code;
+          actionCell.appendChild(action);
+          tr.appendChild(actionCell);
+          body.appendChild(tr);
+        });
+      }
+
+      function renderLoads() {
+        var search = normalize(byId("loads-search").value);
+        var family = byId("loads-family").value;
+        var familyOf = function (load) {
+          var item = load.code ? getSelected(load.code) : null;
+          if (item && item.code === load.code) return item.family;
+          if (/AGREGADOS/.test(load.name)) return "Agregados";
+          if (/CEMENTOS|CAL|PEGAZULEJO|MASILLA/.test(load.name)) return "Cementos y adhesivos";
+          return "Otros";
+        };
+        var filtered = loads.filter(function (load) {
+          var text = normalize(load.code + " " + load.name);
+          return (!search || text.indexOf(search) !== -1) && (!family || familyOf(load) === family);
+        });
+        var body = byId("loads-rows");
+        body.replaceChildren();
+        byId("loads-count").textContent = filtered.length + (filtered.length === 1 ? " registro" : " registros");
+        byId("loads-empty").hidden = filtered.length !== 0;
+        filtered.forEach(function (load) {
+          var tr = document.createElement("tr");
+          var cells = [
+            [load.code || "—", "code"],
+            [load.name, "product-name"],
+            [formatLoadWeight(load), "numeric"],
+            [load.capacity18t, "numeric"],
+            [load.capacity12t, "numeric"],
+            [load.capacity10t, "numeric"],
+            [load.palletType === "cementera" ? "Cementera" : "Estándar", ""]
+          ];
+          cells.forEach(function (cell) {
+            var td = document.createElement("td");
+            td.className = cell[1];
+            td.textContent = safeText(cell[0], "—");
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+
+      var calcProduct = byId("calc-product");
+      var calcTruck = byId("calc-truck");
+      var calcQuantity = byId("calc-quantity");
+      var calcPerBed = byId("calc-per-bed");
+      var calcLayers = byId("calc-layers");
+      var calcCapacity = byId("calc-capacity");
+      var changingConfig = false;
+
+      function setCalcInputsFromProduct() {
+        var item = getSelected(calcProduct.value);
+        var info = getPalletInfo(item, calcTruck.value);
+        changingConfig = true;
+        calcPerBed.value = item.piecesPerBed || "";
+        calcLayers.value = item.bedsPerPallet || "";
+        if (info.capacity) {
+          calcCapacity.value = info.capacity;
+          if (item.piecesPerBed) calcLayers.value = Math.ceil(info.capacity / item.piecesPerBed);
+        } else {
+          calcCapacity.value = "";
+        }
+        byId("bed-field").hidden = !item.piecesPerBed;
+        byId("layers-field").hidden = !item.piecesPerBed;
+        changingConfig = false;
+        updateCalculator();
+      }
+
+      function renderVisual(item, quantity, capacity) {
+        var visual = byId("calc-visual");
+        visual.replaceChildren();
+        var perBed = Number(calcPerBed.value);
+        if (!perBed || !capacity) {
+          var message = document.createElement("div");
+          message.className = "visual-message";
+          message.textContent = "Dato de estiba pendiente de confirmar. Se muestra el cálculo de tarimas; valida la distribución con Logística.";
+          visual.appendChild(message);
+          byId("calc-visual-caption").textContent = "Capacidad por tarima según la configuración o el ajuste manual.";
+          return;
+        }
+        var remainder = quantity % capacity;
+        var onLastPallet = quantity === 0 ? 0 : (remainder || capacity);
+        var layerCount = Math.ceil(onLastPallet / perBed);
+        if (!onLastPallet) {
+          var empty = document.createElement("div");
+          empty.className = "visual-message";
+          empty.textContent = "Ingresa la cantidad para representar la última tarima.";
+          visual.appendChild(empty);
+          byId("calc-visual-caption").textContent = "Acomodo de referencia basado en " + formatNumber(perBed) + " piezas por cama.";
+          return;
+        }
+        var scene = document.createElement("div");
+        scene.className = "visual-scene";
+        scene.setAttribute("aria-hidden", "true");
+        var stack = document.createElement("div");
+        stack.className = "visual-stack";
+        var pallet = document.createElement("div");
+        pallet.className = "visual-pallet";
+        for (var runnerIndex = 0; runnerIndex < 3; runnerIndex += 1) {
+          var runner = document.createElement("div");
+          runner.className = "pallet-runner";
+          pallet.appendChild(runner);
+        }
+        for (var boardIndex = 0; boardIndex < 9; boardIndex += 1) {
+          var board = document.createElement("span");
+          board.className = "pallet-board";
+          pallet.appendChild(board);
+        }
+        stack.appendChild(pallet);
+        var visibleLayers = Math.min(layerCount, 14);
+        for (var layerIndex = 0; layerIndex < visibleLayers; layerIndex += 1) {
+          var piecesInLayer = layerIndex === visibleLayers - 1 ? onLastPallet - perBed * (visibleLayers - 1) : perBed;
+          piecesInLayer = Math.max(0, Math.min(perBed, piecesInLayer));
+          var layer = document.createElement("div");
+          layer.className = "visual-layer" + (piecesInLayer < perBed ? " partial" : "");
+          layer.style.gridTemplateColumns = "repeat(" + Math.min(6, perBed) + ", minmax(0, 1fr))";
+          layer.style.gridTemplateRows = "repeat(" + Math.ceil(piecesInLayer / Math.min(6, perBed)) + ", minmax(0, 1fr))";
+          layer.style.transform = "translateZ(" + (8 + layerIndex * 12) + "px)";
+          for (var pieceIndex = 0; pieceIndex < piecesInLayer; pieceIndex += 1) {
+            var piece = document.createElement("span");
+            piece.className = "visual-piece";
+            layer.appendChild(piece);
+          }
+          stack.appendChild(layer);
+        }
+        scene.appendChild(stack);
+        visual.appendChild(scene);
+        visual.setAttribute("aria-label", "Vista 3D de la última tarima: " + formatNumber(onLastPallet) + " " + formatUnits(item, onLastPallet) + " en " + formatNumber(layerCount) + (layerCount === 1 ? " cama" : " camas") + ".");
+        byId("calc-visual-caption").textContent = "Última tarima · " + formatNumber(onLastPallet) + " " + formatUnits(item, onLastPallet) + " · " + formatNumber(layerCount) + (layerCount === 1 ? " cama" : " camas") + (layerCount > 14 ? " · vista parcial" : "");
+      }
+
+      function updateCalculator() {
+        var item = getSelected(calcProduct.value);
+        var info = getPalletInfo(item, calcTruck.value);
+        var capacity = Number(calcCapacity.value);
+        if (!Number.isSafeInteger(capacity) || capacity < 1) capacity = 0;
+        var quantity = Number(calcQuantity.value);
+        var quantityValid = Number.isSafeInteger(quantity) && quantity >= 0;
+        var valid = quantityValid && capacity > 0;
+        var total = valid && quantity > 0 ? Math.ceil(quantity / capacity) : 0;
+        var full = valid ? Math.floor(quantity / capacity) : 0;
+        var remainder = valid ? quantity % capacity : 0;
+        var visibleLast = remainder || (quantity > 0 ? capacity : 0);
+        var palletType = getPalletType(item);
+
+        byId("calc-product-caption").textContent = item.name;
+        byId("calc-pallet-type").textContent = palletType === "cementera" ? "Tarima cementera" : "Tarima estándar";
+        byId("calc-weight").textContent = info.load && info.load.weightKg
+          ? formatLoadWeight(info.load) + " · peso de referencia"
+          : info.load && info.load.weightNote ? info.load.weightNote + " · peso de referencia" : "";
+        byId("calc-pallet-total").textContent = valid ? formatNumber(total) : "—";
+        var palletTypePlural = palletType === "cementera" && total !== 1 ? "cementeras" : palletType;
+        byId("calc-pallet-unit").textContent = (total === 1 ? "tarima " : "tarimas ") + palletTypePlural;
+        byId("calc-full").textContent = valid ? formatNumber(full) : "—";
+        byId("calc-last").textContent = valid ? formatNumber(remainder) : "—";
+        byId("calc-last-label").textContent = remainder ? "Unidades en la última" : "Sobrante";
+        byId("calc-capacity-result").textContent = capacity ? formatNumber(capacity) : "—";
+        byId("calc-free").textContent = valid && remainder ? formatNumber(capacity - remainder) : "—";
+
+        if (!quantityValid) {
+          byId("calc-detail").textContent = "Ingresa una cantidad entera igual o mayor que cero.";
+        } else if (!capacity) {
+          byId("calc-detail").textContent = "Capacidad pendiente de confirmar para " + truckLabels[calcTruck.value] + ". Ingresa el dato validado con Logística para calcular.";
+        } else if (quantity === 0) {
+          byId("calc-detail").textContent = "Ingresa una cantidad para obtener el número de tarimas.";
+        } else if (!remainder) {
+          byId("calc-detail").textContent = formatNumber(total) + (total === 1 ? " tarima completa" : " tarimas completas") + "; no hay sobrante.";
+        } else {
+          byId("calc-detail").textContent = "La última tarima lleva " + formatNumber(remainder) + " " + formatUnits(item, remainder) + "; quedan " + formatNumber(capacity - remainder) + " espacios disponibles.";
+        }
+        byId("calc-capacity-note").textContent = info.source ? "Capacidad registrada para " + truckLabels[calcTruck.value] + ". Puedes cambiarla manualmente." : "Capacidad pendiente de confirmar con Logística antes de cotizar.";
+        byId("calc-source").textContent = "Medida: " + (technical[item.code] ? technical[item.code].nominal : (item.dimensions || "pendiente de confirmar")) + " · Clave " + item.code + ".";
+        renderVisual(item, quantityValid ? quantity : 0, capacity);
+      }
+
+      calcProduct.addEventListener("change", setCalcInputsFromProduct);
+      calcTruck.addEventListener("change", setCalcInputsFromProduct);
+      calcQuantity.addEventListener("input", updateCalculator);
+      calcCapacity.addEventListener("input", function () {
+        if (!changingConfig && Number(calcPerBed.value) > 0 && Number(calcCapacity.value) > 0) calcLayers.value = Math.ceil(Number(calcCapacity.value) / Number(calcPerBed.value));
+        updateCalculator();
+      });
+      [calcPerBed, calcLayers].forEach(function (input) {
+        input.addEventListener("input", function () {
+          if (changingConfig) return;
+          var perBed = Number(calcPerBed.value);
+          var layerCount = Number(calcLayers.value);
+          if (Number.isSafeInteger(perBed) && perBed > 0 && Number.isSafeInteger(layerCount) && layerCount > 0) {
+            calcCapacity.value = perBed * layerCount;
+            byId("calc-capacity-note").textContent = "Capacidad manual: " + formatNumber(perBed) + " por cama × " + formatNumber(layerCount) + " camas.";
+          }
+          updateCalculator();
+        });
+      });
+
+      function updateSalesSheet() {
+        var item = getSelected(byId("sales-product").value);
+        var quantity = Number(byId("sales-quantity").value);
+        var truck = byId("sales-truck").value;
+        var info = getPalletInfo(item, truck);
+        var capacity = info.capacity || 0;
+        var validQuantity = Number.isSafeInteger(quantity) && quantity >= 0;
+        var pallets = validQuantity && capacity && quantity ? Math.ceil(quantity / capacity) : 0;
+        var remainder = validQuantity && capacity ? quantity % capacity : 0;
+        var extra = technical[item.code] || {};
+        var packText = item.piecesPerBed && item.bedsPerPallet
+          ? formatNumber(item.piecesPerBed) + " por cama × " + formatNumber(item.bedsPerPallet) + " camas = " + formatNumber(item.piecesPerPallet) + " por tarima"
+          : capacity ? formatNumber(capacity) + " unidades por tarima (" + truckLabels[truck] + ")" : "Capacidad por confirmar con Logística";
+        var weight = info.load && info.load.weightKg
+          ? formatLoadWeight(info.load) + " · peso de referencia"
+          : info.load && info.load.weightNote
+            ? info.load.weightNote + " · peso de referencia"
+            : extra.weight || "Pendiente de confirmar";
+
+        byId("sales-name").textContent = item.name;
+        byId("sales-code").textContent = "Clave " + item.code + " · " + item.family;
+        byId("sales-size").textContent = extra.nominal || item.dimensions || "Pendiente de confirmar";
+        byId("sales-real-size").textContent = extra.real || "Consultar medida nominal / ficha técnica";
+        byId("sales-material").textContent = extra.material || "Consultar especificación del fabricante";
+        byId("sales-profile").textContent = extra.profile || "Consultar ficha técnica";
+        byId("sales-weight").textContent = weight;
+        byId("sales-pack").textContent = packText;
+        byId("sales-quantity-value").textContent = validQuantity ? formatNumber(quantity) + " " + formatUnits(item, quantity) : "Cantidad por confirmar";
+        byId("sales-pallets-value").textContent = capacity && validQuantity ? formatPalletType(item, pallets) : "Capacidad pendiente";
+        byId("sales-leftover-value").textContent = capacity && validQuantity ? formatNumber(remainder) + " " + formatUnits(item, remainder) : "Pendiente de confirmar";
+
+        var notes = [];
+        if (extra.absorption) notes.push("Absorción: " + extra.absorption + ".");
+        if (extra.strength) notes.push("Resistencia de proyecto: " + extra.strength + ".");
+        if (extra.tone) notes.push("Tonalidad: " + extra.tone + ".");
+        if (extra.weight && info.load && info.load.weightKg) notes.push("Peso de ficha técnica: " + extra.weight + ".");
+        if (extra.real) notes.push("Dimensiones reales y nominales tomadas de la ficha técnica Trivasa.");
+        notes.push("La existencia y el precio vigentes deben confirmarse con Ventas.");
+        byId("sales-notes").textContent = notes.join(" ");
+      }
+
+      function updateTrainingAcknowledgment() {
+        byId("training-participant-output").textContent = byId("training-participant").value.trim() || "Pendiente de completar";
+        byId("training-area-output").textContent = byId("training-area").value.trim() || "No indicada";
+        byId("training-instructor-output").textContent = byId("training-instructor").value.trim() || "Pendiente de completar";
+        var dateParts = byId("training-date").value.split("-");
+        byId("training-date-output").textContent = dateParts.length === 3
+          ? dateParts[2] + "/" + dateParts[1] + "/" + dateParts[0]
+          : "Pendiente de completar";
+      }
+
+      function makeRow(values) {
+        var tr = document.createElement("tr");
+        values.forEach(function (value) {
+          var td = document.createElement("td");
+          td.textContent = safeText(value, "—");
+          tr.appendChild(td);
+        });
+        return tr;
+      }
+
+      function populateTrainingReference() {
+        [
+          { code: "47", name: "Bovedilla" },
+          { code: "42", name: "Block" }
+        ].forEach(function (reference) {
+          var item = catalogMap[reference.code];
+          if (!item) throw new Error("No se encontró el producto clave " + reference.code + " para la referencia de capacitación.");
+          var arrangement = item.piecesPerBed && item.bedsPerPallet
+            ? formatNumber(item.piecesPerBed) + " por cama × " + formatNumber(item.bedsPerPallet) + " camas"
+            : "Consultar Logística";
+          function capacityFor(truck) {
+            var capacity = getPalletInfo(item, truck).capacity;
+            return capacity ? formatNumber(capacity) : "Pendiente";
+          }
+          byId("training-reference-rows").appendChild(makeRow([
+            item.name + " · " + reference.code,
+            arrangement,
+            capacityFor("18t"),
+            capacityFor("12t"),
+            capacityFor("10t")
+          ]));
+        });
+      }
+
+      function populateInternal() {
+        var handlingRoot = byId("handling-notes");
+        var columns = document.createElement("div");
+        columns.className = "handling-columns";
+        var salesColumn = document.createElement("div");
+        var freightColumn = document.createElement("div");
+        var salesTitle = document.createElement("h4");
+        var freightTitle = document.createElement("h4");
+        salesTitle.textContent = "Indicaciones de carga a clientes";
+        freightTitle.textContent = "Indicaciones para fleteras";
+        salesColumn.appendChild(salesTitle);
+        freightColumn.appendChild(freightTitle);
+        data.handling.forEach(function (item) {
+          if (item.sales) {
+            var sales = document.createElement("div");
+            sales.className = "internal-note";
+            sales.textContent = item.sales;
+            salesColumn.appendChild(sales);
+          }
+          if (item.freight) {
+            var freight = document.createElement("div");
+            freight.className = "internal-note";
+            freight.textContent = item.freight;
+            freightColumn.appendChild(freight);
+          }
+        });
+        columns.appendChild(salesColumn);
+        columns.appendChild(freightColumn);
+        handlingRoot.appendChild(columns);
+        data.warehouseCodes.forEach(function (item) { byId("warehouse-rows").appendChild(makeRow([item.code, item.name])); });
+        data.branchCodes.forEach(function (item) { byId("branch-rows").appendChild(makeRow([item.branch, item.warehouse, item.note])); });
+        data.tools.forEach(function (item) { byId("tools-rows").appendChild(makeRow([item.code, item.name])); });
+        data.packaging.forEach(function (item) { byId("packaging-rows").appendChild(makeRow([item.code, item.name, item.minimum, item.unit])); });
+        byId("operation-rejection").textContent = safeText(data.notes.rejectionNote, "No hay nota registrada.");
+        byId("operation-bulk").textContent = "Cálculo registrado para embolsado: " + data.notes.bulkCalculation + ".";
+        byId("internal-source-dates").textContent = "Fechas de referencia: productos " + (data.notes.productsDate.match(/\d{2}\/\d{2}\/\d{4}/) || ["sin fecha"])[0] + "; comercialización " + (data.notes.commercialDate.match(/\d{2}\/\d{2}\/\d{4}/) || ["sin fecha"])[0] + "; herramientas " + (data.notes.toolsDate.match(/\d{2}\/\d{2}\/\d{4}/) || ["sin fecha"])[0] + ".";
+      }
+
+      function setup() {
+        byId("summary-products").textContent = formatNumber(catalog.length);
+        byId("summary-palletized").textContent = formatNumber(catalog.filter(function (item) { return item.piecesPerPallet || getPalletInfo(item, "18t").capacity; }).length);
+        byId("summary-loads").textContent = formatNumber(loads.length);
+        var families = Array.from(new Set(catalog.map(function (item) { return item.family; })));
+        fillSelect(byId("catalog-family"), families);
+        fillSelect(byId("loads-family"), Array.from(new Set(loads.map(function (load) {
+          var item = load.code ? getSelected(load.code) : null;
+          return item && item.code === load.code ? item.family : (/AGREGADOS/.test(load.name) ? "Agregados" : "Cementos y adhesivos");
+        }))));
+        populateProductSelect(calcProduct);
+        populateProductSelect(byId("sales-product"));
+        calcProduct.value = catalogMap["47"] ? "47" : catalog[0].code;
+        byId("sales-product").value = calcProduct.value;
+        var today = new Date();
+        var month = today.getMonth() + 1;
+        var day = today.getDate();
+        byId("training-date").value = today.getFullYear() + "-" + (month < 10 ? "0" : "") + month + "-" + (day < 10 ? "0" : "") + day;
+        ["training-participant", "training-area", "training-instructor", "training-date"].forEach(function (id) {
+          byId(id).addEventListener("input", updateTrainingAcknowledgment);
+        });
+        updateTrainingAcknowledgment();
+        populateTrainingReference();
+        byId("catalog-search").addEventListener("input", renderCatalog);
+        byId("catalog-family").addEventListener("change", renderCatalog);
+        byId("loads-search").addEventListener("input", renderLoads);
+        byId("loads-family").addEventListener("change", renderLoads);
+        byId("catalog-rows").addEventListener("click", function (event) {
+          var button = event.target.closest("[data-product-code]");
+          if (!button) return;
+          byId("sales-product").value = button.dataset.productCode;
+          byId("calc-product").value = button.dataset.productCode;
+          setCalcInputsFromProduct();
+          updateSalesSheet();
+          setTab("ventas");
+        });
+        byId("sales-product").addEventListener("change", updateSalesSheet);
+        byId("sales-quantity").addEventListener("input", updateSalesSheet);
+        byId("sales-truck").addEventListener("change", updateSalesSheet);
+        byId("print-sales").addEventListener("click", function () {
+          updateSalesSheet();
+          window.print();
+        });
+        byId("print-training").addEventListener("click", function () {
+          var form = byId("training-form");
+          if (!form.reportValidity()) return;
+          updateTrainingAcknowledgment();
+          document.body.classList.add("printing-training");
+          window.print();
+        });
+        window.addEventListener("afterprint", function () {
+          document.body.classList.remove("printing-training");
+        });
+        renderCatalog();
+        renderLoads();
+        populateInternal();
+        setCalcInputsFromProduct();
+        updateSalesSheet();
+        var tabFromHash = window.location.hash.replace("#", "");
+        if (tabFromHash && document.getElementById("tab-" + tabFromHash)) setTab(tabFromHash, false);
+      }
+
+      setup();
+    }());
+  </script>
+</body>
+</html>
