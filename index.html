@@ -102,7 +102,6 @@
     .acknowledgment-identification strong { display: block; margin-top: 5px; color: var(--ink); font-size: 12px; overflow-wrap: anywhere; }
     .acknowledgment-document h3 { margin: 20px 0 8px; color: var(--blue-deep); font-size: 14px; }
     .acknowledgment-document > p { margin: 9px 0; color: #35485f; font-size: 12px; line-height: 1.7; }
-    .training-reference-table th, .training-reference-table td { padding: 7px 8px; font-size: 10px; }
     .training-guidance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .training-guidance-grid h3 { margin-top: 16px; }
     .training-guidance-grid ol, .training-guidance-grid ul { margin: 6px 0 8px; padding-left: 18px; color: #35485f; font-size: 11px; line-height: 1.55; }
@@ -296,7 +295,6 @@
       body.printing-training .acknowledgment-document { max-width: none; margin: 0; padding: 0; border: 0; }
       body.printing-training .acknowledgment-header,
       body.printing-training .acknowledgment-identification,
-      body.printing-training .training-reference-table,
       body.printing-training .training-guidance-grid,
       body.printing-training .acknowledgment-signatures { break-inside: avoid; }
     }
@@ -563,15 +561,6 @@
           <div><span>Instructor o encargado</span><strong id="training-instructor-output">Pendiente de completar</strong></div>
           <div><span>Fecha de capacitación</span><strong id="training-date-output">Pendiente de completar</strong></div>
         </div>
-        <h3>Referencias de entarimado de consulta frecuente</h3>
-        <p>Confirma siempre el producto y el tipo de transporte seleccionado. Estas capacidades sirven como referencia inicial:</p>
-        <div class="table-wrap training-reference-table">
-          <table>
-            <thead><tr><th>Producto / clave</th><th>Acomodo base</th><th>Full / 18 t</th><th>12 t</th><th>10 t o más</th></tr></thead>
-            <tbody id="training-reference-rows"></tbody>
-          </table>
-        </div>
-        <p class="table-note">Bovedilla y block usan tarima estándar. Los productos empacados en bulto pueden requerir tarima cementera; consulta su configuración antes de calcular.</p>
         <div class="training-guidance-grid">
           <section>
             <h3>Ruta para resolver dudas habituales</h3>
@@ -1103,30 +1092,6 @@
         return tr;
       }
 
-      function populateTrainingReference() {
-        [
-          { code: "47", name: "Bovedilla" },
-          { code: "42", name: "Block" }
-        ].forEach(function (reference) {
-          var item = catalogMap[reference.code];
-          if (!item) throw new Error("No se encontró el producto clave " + reference.code + " para la referencia de capacitación.");
-          var arrangement = item.piecesPerBed && item.bedsPerPallet
-            ? formatNumber(item.piecesPerBed) + " por cama × " + formatNumber(item.bedsPerPallet) + " camas"
-            : "Consultar Logística";
-          function capacityFor(truck) {
-            var capacity = getPalletInfo(item, truck).capacity;
-            return capacity ? formatNumber(capacity) : "Pendiente";
-          }
-          byId("training-reference-rows").appendChild(makeRow([
-            item.name + " · " + reference.code,
-            arrangement,
-            capacityFor("18t"),
-            capacityFor("12t"),
-            capacityFor("10t")
-          ]));
-        });
-      }
-
       function populateInternal() {
         var handlingRoot = byId("handling-notes");
         var columns = document.createElement("div");
@@ -1187,7 +1152,6 @@
           byId(id).addEventListener("input", updateTrainingAcknowledgment);
         });
         updateTrainingAcknowledgment();
-        populateTrainingReference();
         byId("catalog-search").addEventListener("input", renderCatalog);
         byId("catalog-family").addEventListener("change", renderCatalog);
         byId("loads-search").addEventListener("input", renderLoads);
